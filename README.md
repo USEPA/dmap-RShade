@@ -2,6 +2,8 @@
 
 ## Parameters for `method_chen98_parchunk_star()`
 
+- If using the dmapSMP program to provide inputs, default values can be used for each of the following except for startdate, ndays, timezone, dlstime, VWidthGlobal, and vegzones.  VWidthGlobal is set by the distance between points along the star transects and vegzones should be consistent with the number of points along the star transects entered in the dmapSMP program.
+
 - site_data_frame: data frame that holds all the site details necessary for the inputs_fixed_star() function using the other input parameters to prepare a data frame for the actual shade calculations.
 
 - site_id_chr: point or site ID value as text. Numbers can be used, but the format of the column must be set to character or text. 
