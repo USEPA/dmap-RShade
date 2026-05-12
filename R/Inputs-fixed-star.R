@@ -204,12 +204,23 @@ inputs_fixed_star <-
 
 
     # disfromcentertolb conditional statements from General_Inputs submodel
-    site_data_frame[i,"disfromcentertolb"][site_data_frame[i,"disfromcentertolb"] == 0] <-
-      (site_data_frame[i,"bfwidth"]/2)
-    site_data_frame[i,"disfromcentertolb"][site_data_frame[i,"disfromcentertolb"] < (site_data_frame[i,"wwidth"]/2)] <-
-      (site_data_frame[i,"wwidth"]/2)
-    site_data_frame[i,"disfromcentertolb"][site_data_frame[i,"disfromcentertolb"] > (site_data_frame[i,"bfwidth"] - (site_data_frame[i,"wwidth"]/2))] <-
-      (site_data_frame[i,"bfwidth"] - (site_data_frame[i,"wwidth"]/2))
+    # recoded
+    site_data_frame <- site_data_frame %>%
+      mutate(
+        disfromcentertolb = if_else(disfromcentertolb == 0 & !is.na(bfwidth),
+                                    bfwidth/2, disfromcentertolb),
+        disfromcentertolb = if_else(!is.na(wwidth) & disfromcentertolb < wwidth/2,
+                                    wwidth/2, disfromcentertolb),
+        disfromcentertolb = if_else(!is.na(bfwidth) & !is.na(wwidth) &
+                                      disfromcentertolb > bfwidth - wwidth/2,
+                                    bfwidth - wwidth/2, disfromcentertolb)
+      )
+#    site_data_frame[i,"disfromcentertolb"][site_data_frame[i,"disfromcentertolb"] == 0] <-
+#      (site_data_frame[i,"bfwidth"]/2)
+#    site_data_frame[i,"disfromcentertolb"][site_data_frame[i,"disfromcentertolb"] < (site_data_frame[i,"wwidth"]/2)] <-
+#      (site_data_frame[i,"wwidth"]/2)
+#    site_data_frame[i,"disfromcentertolb"][site_data_frame[i,"disfromcentertolb"] > (site_data_frame[i,"bfwidth"] - (site_data_frame[i,"wwidth"]/2))] <-
+#      (site_data_frame[i,"bfwidth"] - (site_data_frame[i,"wwidth"]/2))
     # [for-looped version of above vectorized conditional statements]
     # for (i in 1:nrow(site_data_frame)) {
     #   if (site_data_frame[i,"disfromcentertolb"] == 0) {
