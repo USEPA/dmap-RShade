@@ -41,6 +41,7 @@ shade_model_data <- read_csv("~/private/dmap-shade-model-preprocessing/data/Outp
 ```
 
 PARALLEL: Chen method shade data prep and calculations.
+Set VWidthGlobal to NA if variable zone widths were specified in dmapSMP program.
 
 ```{r}
 fixed_site_inputs_ur <- 
