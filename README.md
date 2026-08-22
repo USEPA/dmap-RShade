@@ -162,12 +162,3 @@ April 1998. pp 304-315.
 [YDC4] Chen, Y.D., Carsel, R.F., McCutcheon, S.C., and Nutter, W.L. (1998).
 "Stream temperature simulation of forested riparian areas: II. model application",
 Journal of Environmental Engineering. April 1998. pp 316-328.
-
-Disclaimer: The United States Environmental Protection Agency (EPA) GitHub project code is 
-provided on an "as is" basis and the user assumes responsibility for its use. EPA has 
-relinquished control of the information and no longer has responsibility to protect the 
-integrity, confidentiality, or availability of the information. Any reference to specific
-commercial products, processes, or services by service mark, trademark, manufacturer, or
-otherwise, does not constitute or imply their endorsement, recommendation or favoring by EPA.
-The EPA seal and logo shall not be used in any manner to imply endorsement of any commercial
-product or activity by EPA or the United States Government.
